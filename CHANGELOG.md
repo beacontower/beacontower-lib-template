@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.1.3](https://github.com/beacontower/beacontower-lib-template/compare/v1.1.2...v1.1.3) (2026-12-01)
+
+
+### Bug Fixes
+
+* **ci:** build MyLib.sln and take patched SourceLink ([#3](https://github.com/beacontower/beacontower-lib-template/issues/3)) ([d5dc03b](https://github.com/beacontower/beacontower-lib-template/commit/d5dc03b5a3aee7c8ca1ae7b1a3a12eaf929cc60c)), closes [#12](https://github.com/beacontower/beacontower-lib-template/issues/12)
+
 ## [1.1.2](https://github.com/beacontower/beacontower-lib-template/compare/v1.1.1...v1.1.2) (2026-01-05)
 
 
