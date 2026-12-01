@@ -31,10 +31,10 @@ jobs:
           NUGET_AUTH_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
 
       - name: Restore dependencies
-        run: dotnet restore
+        run: dotnet restore MyLib.sln
 
       - name: Build
-        run: dotnet build --no-restore --configuration Release
+        run: dotnet build MyLib.sln --no-restore --configuration Release
 
   test:
     name: Test
@@ -54,10 +54,10 @@ jobs:
           NUGET_AUTH_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
 
       - name: Restore dependencies
-        run: dotnet restore
+        run: dotnet restore MyLib.sln
 
       - name: Run tests
-        run: dotnet test --no-restore --configuration Release --collect:"XPlat Code Coverage" --logger trx
+        run: dotnet test MyLib.sln --no-restore --configuration Release --collect:"XPlat Code Coverage" --logger trx
 
       - name: Upload test results
         if: always()
@@ -99,10 +99,10 @@ jobs:
           languages: csharp
 
       - name: Restore dependencies
-        run: dotnet restore
+        run: dotnet restore MyLib.sln
 
       - name: Build
-        run: dotnet build --no-restore --configuration Release
+        run: dotnet build MyLib.sln --no-restore --configuration Release
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v3
@@ -127,7 +127,7 @@ jobs:
           NUGET_AUTH_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
 
       - name: Restore dependencies
-        run: dotnet restore
+        run: dotnet restore MyLib.sln
 
       - name: Pack (validation only)
         run: dotnet pack src/MyLib/MyLib.csproj --no-restore --configuration Release --output ./artifacts -p:PackageVersion=0.0.0-pr.${{ github.event.pull_request.number }}
